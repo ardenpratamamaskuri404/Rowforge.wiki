@@ -20,3 +20,12 @@
    ```
 3. **Verify `"I understand"` & 20-row masked preview**: Sensitive columns (`nik`, `phone`, `email`) show masked values (`3201****`). If a column name is ambiguous, click the exact candidate button.
 4. **Click `▶ Run`** *(or `Ctrl+Enter`)*: One formatted output file is saved in `output/`, and a hash-chained record is appended to `audit.log`.
+
+## 3. Verify Downloads & Offline Docker Option (`v1.0.1`)
+
+- Verify release downloads: `sha256sum -c SHA256SUMS.txt` and `gh attestation verify <file> --repo ardenpratamamaskuri404/Rowforge`
+- Or run via isolated offline container:
+  ```bash
+  gh attestation verify oci://ghcr.io/ardenpratamamaskuri404/rowforge:1.0.1 --owner ardenpratamamaskuri404
+  docker run --rm --network=none -v "$PWD:/workspace" ghcr.io/ardenpratamamaskuri404/rowforge:1.0.1 --help
+  ```
