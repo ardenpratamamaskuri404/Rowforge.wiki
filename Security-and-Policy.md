@@ -14,7 +14,9 @@ Rowforge is designed under a **Fail-Closed, Zero-Trust Input** model so users an
 | **Neutralizes spreadsheet formulas** | Leading `=`, `+`, `-`, `@`, `\t`, and `\r` are prefixed with `'` on export so Excel never executes injected formulas. |
 | **Requires signed `.rfr` recipes** | Canonical AST SHA-256 + Ed25519 / constant-time HMAC-SHA256 prevents silent modification of saved workflows. |
 
-## 2. Verify Everything Locally & Before Installing
+## 2. Verify Everything Locally & Before Installing (`v1.0.1`)
+
+All official `v1.0.1` releases pass **fail-closed ClamAV antivirus scanning**, **Trivy vulnerability & secret scanning**, **CycloneDX 1.5 / SPDX 2.3 SBOM generation**, and **SLSA Build Provenance** attestation on both archives and the GHCR OCI container image.
 
 ```bash
 # Repository & security gate audit
@@ -28,7 +30,8 @@ pip-audit --local
 rowforge security check --policy policy.toml --audit-log audit.log
 rowforge audit verify audit.log
 
-# Release artifact integrity verification
+# Release artifact & OCI container integrity verification
 sha256sum -c SHA256SUMS.txt
 gh attestation verify rowforge-desktop-*.tar.gz --repo ardenpratamamaskuri404/Rowforge
+gh attestation verify oci://ghcr.io/ardenpratamamaskuri404/rowforge:1.0.1 --owner ardenpratamamaskuri404
 ```
